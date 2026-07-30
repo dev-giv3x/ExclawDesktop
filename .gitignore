@@ -1,0 +1,6 @@
+.IDEA.md
+node_modules/
+dist/
+src-tauri/target/
+.idea/
+.vs/

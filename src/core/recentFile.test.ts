@@ -1,0 +1,2 @@
+import{describe,it,expect}from'vitest';import{prepareRecentFile}from'./recentFile';import{createProject}from'./project'
+describe('recent file',()=>{it('prepares project and display name before state mutation',()=>{const p=createProject();const bytes=new TextEncoder().encode(JSON.stringify(p));const out=prepareRecentFile('C:\\drawings\\Plan.excalidraw',bytes);expect(out.name).toBe('Plan');expect(out.project.pages).toHaveLength(1)});it('rejects malformed data before state mutation',()=>{expect(()=>prepareRecentFile('bad.excalidraw',new TextEncoder().encode('{'))).toThrow()})})
