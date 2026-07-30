@@ -1,0 +1,94 @@
+name: Build Ubuntu packages
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-ubuntu:
+    name: Ubuntu 22.04 (.deb and AppImage)
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            patchelf \
+            libssl-dev \
+            build-essential \
+            curl \
+            wget \
+            file
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Run tests
+        run: npm test
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Build Ubuntu packages
+        run: npm run tauri -- build --bundles deb,appimage
+
+      - name: Verify packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          deb=(src-tauri/target/release/bundle/deb/*.deb)
+          appimage=(src-tauri/target/release/bundle/appimage/*.AppImage)
+          test "${#deb[@]}" -gt 0
+          test "${#appimage[@]}" -gt 0
+          dpkg-deb --info "${deb[0]}" >/dev/null
+          chmod +x "${appimage[0]}"
+          file "${deb[0]}" "${appimage[0]}"
+          sha256sum "${deb[0]}" "${appimage[0]}" | tee ubuntu-packages.sha256
+
+      - name: Upload Ubuntu artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ExclawDesktop-Ubuntu-x86_64
+          if-no-files-found: error
+          path: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            ubuntu-packages.sha256
+
+      - name: Attach packages to tagged release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            src-tauri/target/release/bundle/deb/*.deb
+            src-tauri/target/release/bundle/appimage/*.AppImage
+            ubuntu-packages.sha256

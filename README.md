@@ -36,12 +36,13 @@ Screenshots are not included yet. Contributions adding current application scree
 
 ## Download
 
-Download a Windows installer from the repository's [Releases](https://github.com/dev-giv3x/ExclawDesktop/releases) page when available.
+Download Windows and Ubuntu packages from the repository's [Releases](https://github.com/dev-giv3x/ExclawDesktop/releases) page when available.
 
 Supported targets:
 
 - Windows 10
 - Windows 11
+- Ubuntu 22.04 or newer
 - 64-bit systems
 
 Available build formats:
@@ -49,6 +50,25 @@ Available build formats:
 - NSIS setup executable
 - MSI installer
 - Portable release executable
+- Debian package (`.deb`)
+- Portable Linux AppImage (`.AppImage`)
+
+### Ubuntu packages
+
+The repository includes a native Ubuntu build workflow. Open **Actions → Build Ubuntu packages → Run workflow**, wait for it to finish, and download the `ExclawDesktop-Ubuntu-x86_64` artifact.
+
+Install the Debian package:
+
+```bash
+sudo apt install ./excalidraw-desktop_*.deb
+```
+
+Run the AppImage without installation:
+
+```bash
+chmod +x Excalidraw_Desktop_*.AppImage
+./Excalidraw_Desktop_*.AppImage
+```
 
 ## Development
 

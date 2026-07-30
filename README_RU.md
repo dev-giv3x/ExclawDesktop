@@ -39,12 +39,13 @@
 
 ## Скачать
 
-Установщик Windows можно будет скачать на странице [Releases](https://github.com/dev-giv3x/ExclawDesktop/releases).
+Пакеты для Windows и Ubuntu можно будет скачать на странице [Releases](https://github.com/dev-giv3x/ExclawDesktop/releases).
 
 Поддерживаемые системы:
 
 - Windows 10
 - Windows 11
+- Ubuntu 22.04 или новее
 - 64-разрядные системы
 
 Форматы сборок:
@@ -52,6 +53,25 @@
 - Установщик NSIS
 - Установщик MSI
 - Портативный исполняемый файл
+- Пакет Debian (`.deb`)
+- Портативный Linux AppImage (`.AppImage`)
+
+### Пакеты Ubuntu
+
+В репозитории есть workflow для нативной сборки Ubuntu. Откройте **Actions → Build Ubuntu packages → Run workflow**, дождитесь завершения и скачайте артефакт `ExclawDesktop-Ubuntu-x86_64`.
+
+Установка Debian-пакета:
+
+```bash
+sudo apt install ./excalidraw-desktop_*.deb
+```
+
+Запуск AppImage без установки:
+
+```bash
+chmod +x Excalidraw_Desktop_*.AppImage
+./Excalidraw_Desktop_*.AppImage
+```
 
 ## Разработка
 
