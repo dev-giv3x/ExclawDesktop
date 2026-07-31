@@ -16,7 +16,7 @@ import { rotatePoint } from '@/utils/geometry'
 import { gridColorForBackground } from '@/core/rendererColors'
 
 const FONT_FAMILY: Record<number, string> = {
-  1: 'Virgil, Segoe UI Emoji, sans-serif',
+  1: 'Excalifont, Segoe UI Emoji, sans-serif',
   2: 'Helvetica, Segoe UI, sans-serif',
   3: 'Cascadia Code, Consolas, monospace',
 }

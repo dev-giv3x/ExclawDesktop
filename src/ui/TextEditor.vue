@@ -31,7 +31,7 @@ const textareaRef = ref<HTMLTextAreaElement | null>(null)
 const text = ref(props.element.text)
 
 const FONT_FAMILY: Record<number, string> = {
-  1: 'Virgil, Segoe UI Emoji, sans-serif',
+  1: 'Excalifont, Segoe UI Emoji, sans-serif',
   2: 'Helvetica, Segoe UI, sans-serif',
   3: 'Cascadia Code, Consolas, monospace',
 }

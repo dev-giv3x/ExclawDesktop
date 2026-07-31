@@ -4,6 +4,13 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap');
 
+@font-face {
+  font-family: "Excalifont";
+  src: url("../assets/Excalifont-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
 :root {
   --color-primary: #6965db;
   --color-primary-light: #8b88e6;
